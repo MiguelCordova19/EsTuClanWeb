@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Promedio de Notas | EsTuClan</title>
+    <meta name="description"
+        content="Calcula tu promedio ponderado de notas gratis. Agrega materias, notas y pesos. Calculadora rápida para estudiantes." />
+    <link rel="canonical" href="https://estuclan.com/tools/calculadora-promedio.html" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .grades-table th {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: .85rem;
+            color: #64748B;
+            font-weight: 600;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .grades-table td {
+            padding: 8px 8px;
+        }
+
+        .grades-table td input {
+            border-radius: 8px;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="ad-banner-top">
+        <div class="container">
+            <div class="adsense-zone leaderboard">
+                <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                <span class="ad-label">📢 Publicidad</span><span>728×90</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="section">
+            <div class="container" style="max-width:860px;">
+                <div class="breadcrumb">
+                    <a href="../index.html">Inicio</a><span>›</span>
+                    <a href="index.html">Herramientas</a><span>›</span>
+                    <span>Calculadora de Promedio</span>
+                </div>
+
+                <div class="section-header" style="text-align:left;margin-bottom:28px;">
+                    <span class="section-label">📊 Herramienta</span>
+                    <h1 style="font-family:'Poppins',sans-serif;font-size:1.9rem;">Calculadora de Promedio de Notas</h1>
+                    <p>Calcula tu promedio ponderado. Puedes asignar un peso diferente a cada materia.</p>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start;">
+                    <!-- Herramienta principal -->
+                    <div id="calculo-promedio" class="tool-box">
+                        <div class="table-actions">
+                            <button id="add-row" class="btn btn-outline btn-sm">+ Agregar materia</button>
+                            <button id="remove-row" class="btn btn-sm"
+                                style="background:#FEE2E2;color:#991B1B;border:none;">– Eliminar última</button>
+                        </div>
+                        <table class="grades-table">
+                            <thead>
+                                <tr>
+                                    <th>Materia</th>
+                                    <th>Nota (0–100)</th>
+                                    <th>Peso</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filas generadas por JS -->
+                            </tbody>
+                        </table>
+                        <div style="margin-top:24px;">
+                            <button id="calc-btn" class="btn btn-primary" style="width:100%;">📊 Calcular
+                                Promedio</button>
+                        </div>
+                        <!-- Resultado dinámico -->
+                        <div class="dynamic-result"></div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div>
+                        <div class="adsense-zone sidebar" style="margin-bottom:20px;">
+                            <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                            <span class="ad-label">📢 Publicidad</span><span>300×250</span>
+                        </div>
+                        <!-- Info box -->
+                        <div style="background:#EEF2FF;border-radius:16px;padding:22px;">
+                            <h3 style="font-size:1rem;font-weight:700;margin-bottom:12px;color:#3730A3;">💡 ¿Cómo
+                                funciona?</h3>
+                            <p style="font-size:.88rem;color:#64748B;line-height:1.7;">El <strong>promedio
+                                    ponderado</strong> multiplica cada nota por su peso, suma todos los resultados y
+                                divide entre la suma de los pesos.</p>
+                            <p style="font-size:.88rem;color:#64748B;margin-top:8px;">Si no quieres usar pesos, deja
+                                todos en 1 para un promedio simple.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/tools.js"></script>
+</body>
+
+</html>

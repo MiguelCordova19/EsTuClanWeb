@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Edad Exacta | EsTuClan</title>
+    <meta name="description"
+        content="Calcula tu edad exacta en años, meses, días, semanas y días totales. Calculadora gratuita para estudiantes." />
+    <link rel="canonical" href="https://estuclan.com/tools/calculadora-edad.html" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="ad-banner-top">
+        <div class="container">
+            <div class="adsense-zone leaderboard">
+                <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                <span class="ad-label">📢 Publicidad</span><span>728×90</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="section">
+            <div class="container" style="max-width:680px;">
+                <div class="breadcrumb">
+                    <a href="../index.html">Inicio</a><span>›</span>
+                    <a href="index.html">Herramientas</a><span>›</span>
+                    <span>Calculadora de Edad</span>
+                </div>
+
+                <div class="section-header" style="text-align:left;margin-bottom:28px;">
+                    <span class="section-label">🎂 Herramienta</span>
+                    <h1 style="font-family:'Poppins',sans-serif;font-size:1.9rem;">Calculadora de Edad</h1>
+                    <p>Ingresa tu fecha de nacimiento y descubre tu edad exacta al día de hoy.</p>
+                </div>
+
+                <div class="tool-box">
+                    <div class="form-group">
+                        <label class="form-label" for="fecha-nacimiento">Fecha de nacimiento</label>
+                        <input type="date" id="fecha-nacimiento" class="form-control" max="" />
+                    </div>
+
+                    <button id="calc-edad-btn" class="btn btn-primary" style="width:100%;">🎂 Calcular mi edad</button>
+
+                    <!-- Resultado dinámico -->
+                    <div id="edad-result" style="display:none;margin-top:24px;"></div>
+                </div>
+
+                <!-- Ad -->
+                <div class="ad-in-content" style="text-align:center;margin-top:28px;">
+                    <div class="adsense-zone rectangle" style="max-width:336px;margin:0 auto;">
+                        <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                        <span class="ad-label">📢 Publicidad</span><span>336×280</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/tools.js"></script>
+    <script>
+        // Set max date to today
+        document.getElementById("fecha-nacimiento").max = new Date().toISOString().split("T")[0];
+    </script>
+</body>
+
+</html>

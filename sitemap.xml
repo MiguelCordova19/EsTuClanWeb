@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Páginas principales -->
+  <url><loc>https://estuclan.com/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://estuclan.com/about.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/contact.html</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/privacy-policy.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://estuclan.com/terms-of-service.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+  <url><loc>https://estuclan.com/cookies.html</loc><priority>0.3</priority><changefreq>yearly</changefreq></url>
+
+  <!-- Herramientas -->
+  <url><loc>https://estuclan.com/tools/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tools/calculadora-promedio.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tools/contador-palabras.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tools/generador-contrasenas.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tools/generador-qr.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tools/calculadora-edad.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tools/conversor-unidades.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+
+  <!-- Tests -->
+  <url><loc>https://estuclan.com/tests/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tests/test-inteligencia.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tests/test-personalidad.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tests/test-carrera.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+
+  <!-- Juegos -->
+  <url><loc>https://estuclan.com/games/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/games/memoria.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/games/trivia.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+</urlset>

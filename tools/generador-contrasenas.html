@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Contraseñas Seguras | EsTuClan</title>
+    <meta name="description"
+        content="Genera contraseñas seguras y aleatorias con opciones de longitud, letras, números y símbolos. Gratis y sin registro." />
+    <link rel="canonical" href="https://estuclan.com/tools/generador-contrasenas.html" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        .pwd-output-wrap {
+            position: relative;
+        }
+
+        #password-output {
+            font-family: monospace;
+            font-size: 1.1rem;
+            letter-spacing: .05em;
+            background: #F8FAFC;
+            color: #1E293B;
+            padding-right: 110px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: .95rem;
+        }
+
+        .checkbox-item input[type=checkbox] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4F46E5;
+            cursor: pointer;
+        }
+
+        .strength-container {
+            margin-top: 18px;
+        }
+
+        .strength-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: .85rem;
+            margin-bottom: 6px;
+        }
+
+        .strength-track {
+            background: #E2E8F0;
+            border-radius: 50px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        #strength-bar {
+            height: 100%;
+            border-radius: 50px;
+            width: 0;
+            transition: width .4s ease, background .4s;
+        }
+
+        .range-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        input[type=range] {
+            flex: 1;
+            accent-color: #4F46E5;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="ad-banner-top">
+        <div class="container">
+            <div class="adsense-zone leaderboard">
+                <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                <span class="ad-label">📢 Publicidad</span><span>728×90</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="section">
+            <div class="container" style="max-width:760px;">
+                <div class="breadcrumb">
+                    <a href="../index.html">Inicio</a><span>›</span>
+                    <a href="index.html">Herramientas</a><span>›</span>
+                    <span>Generador de Contraseñas</span>
+                </div>
+
+                <div class="section-header" style="text-align:left;margin-bottom:28px;">
+                    <span class="section-label">🔐 Herramienta</span>
+                    <h1 style="font-family:'Poppins',sans-serif;font-size:1.9rem;">Generador de Contraseñas Seguras</h1>
+                    <p>Configura tus preferencias y genera contraseñas robustas al instante.</p>
+                </div>
+
+                <div class="tool-box">
+                    <!-- Salida de contraseña -->
+                    <div class="form-group">
+                        <label class="form-label">Tu contraseña generada</label>
+                        <div class="pwd-output-wrap">
+                            <input id="password-output" type="text" class="form-control" readonly
+                                placeholder="Haz clic en 'Generar'" />
+                        </div>
+                    </div>
+
+                    <!-- Fuerza -->
+                    <div class="strength-container">
+                        <div class="strength-label">
+                            <span>Fortaleza:</span>
+                            <strong id="strength-text" style="font-size:.85rem;">—</strong>
+                        </div>
+                        <div class="strength-track">
+                            <div id="strength-bar"></div>
+                        </div>
+                    </div>
+
+                    <hr style="margin:24px 0;border:none;border-top:1px solid #E2E8F0;" />
+
+                    <!-- Longitud -->
+                    <div>
+                        <label class="form-label">Longitud: <strong id="pwd-length-label">16</strong> caracteres</label>
+                        <div class="range-row">
+                            <span style="font-size:.85rem;color:#64748B;">8</span>
+                            <input type="range" id="pwd-length" min="8" max="64" value="16" />
+                            <span style="font-size:.85rem;color:#64748B;">64</span>
+                        </div>
+                    </div>
+
+                    <!-- Opciones -->
+                    <div>
+                        <label class="form-label">Incluir:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="use-upper" checked /> Mayúsculas (A–Z)
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="use-lower" checked /> Minúsculas (a–z)
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="use-numbers" checked /> Números (0–9)
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="use-symbols" /> Símbolos (!@#$…)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div style="display:flex;gap:12px;margin-top:8px;">
+                        <button id="btn-generate" class="btn btn-primary" style="flex:1;">🔄 Generar contraseña</button>
+                        <button id="btn-copy-pwd" class="btn btn-outline">📋 Copiar</button>
+                    </div>
+                </div>
+
+                <!-- In-content ad -->
+                <div class="ad-in-content" style="text-align:center;margin-top:28px;">
+                    <div class="adsense-zone rectangle" style="max-width:336px;margin:0 auto;">
+                        <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                        <span class="ad-label">📢 Publicidad</span><span>336×280</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/tools.js"></script>
+</body>
+
+</html>

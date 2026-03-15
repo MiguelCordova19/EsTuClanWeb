@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trivia Educativa — Preguntas de Cultura General | EsTuClan</title>
+    <meta name="description"
+        content="Trivia educativa con preguntas de ciencias, historia, geografía, matemáticas y cultura general. Gratis para estudiantes." />
+    <link rel="canonical" href="https://estuclan.com/games/trivia.html" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="ad-banner-top">
+        <div class="container">
+            <div class="adsense-zone leaderboard">
+                <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                <span class="ad-label">📢 Publicidad</span><span>728×90</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="section">
+            <div class="container" style="max-width:760px;">
+                <div class="breadcrumb">
+                    <a href="../index.html">Inicio</a><span>›</span>
+                    <a href="index.html">Juegos</a><span>›</span>
+                    <span>Trivia Educativa</span>
+                </div>
+
+                <div class="section-header" style="text-align:left;margin-bottom:28px;">
+                    <span class="section-label">❓ Juego</span>
+                    <h1 style="font-family:'Poppins',sans-serif;font-size:1.9rem;">Trivia Educativa</h1>
+                    <p>Pon a prueba tus conocimientos en ciencias, historia, geografía, matemáticas y cultura general.
+                    </p>
+                </div>
+
+                <div class="game-container">
+                    <!-- Toolbar -->
+                    <div class="game-toolbar">
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <span
+                                style="font-size:.85rem;font-weight:600;color:#64748B;align-self:center;">Preguntas:</span>
+                            <button data-trivia-count="5" class="btn btn-outline btn-sm">5 rápidas</button>
+                            <button data-trivia-count="10" class="btn btn-primary btn-sm">10 estándar</button>
+                            <button data-trivia-count="20" class="btn btn-outline btn-sm">20 completo</button>
+                        </div>
+                        <div class="badge badge-primary" style="font-size:.9rem;">
+                            Puntaje: <span id="trivia-score" style="font-size:1rem;">0/10</span>
+                        </div>
+                    </div>
+
+                    <!-- Quiz area -->
+                    <div id="trivia-area">
+                        <!-- Generado por games.js -->
+                    </div>
+                </div>
+
+                <!-- Ad -->
+                <div class="ad-in-content" style="text-align:center;margin-top:28px;">
+                    <div class="adsense-zone rectangle" style="max-width:336px;margin:0 auto;">
+                        <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                        <span class="ad-label">📢 Publicidad</span><span>336×280</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../js/main.js"></script>
+    <script src="../js/games/games.js"></script>
+</body>
+
+</html>
