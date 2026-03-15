@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Bloquear páginas sin valor para SEO
+Disallow: /img/
+
+Sitemap: https://estuclan.com/sitemap.xml

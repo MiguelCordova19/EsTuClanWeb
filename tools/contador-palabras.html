@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contador de Palabras y Caracteres | EsTuClan</title>
+    <meta name="description"
+        content="Contador de palabras, caracteres, oraciones y tiempo de lectura. Herramienta gratuita para estudiantes y escritores." />
+    <link rel="canonical" href="https://estuclan.com/tools/contador-palabras.html" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .stat-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .stat-card .val {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #4F46E5;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .stat-card .lbl {
+            font-size: .8rem;
+            color: #64748B;
+            margin-top: 4px;
+        }
+
+        .textarea-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width:600px) {
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="ad-banner-top">
+        <div class="container">
+            <div class="adsense-zone leaderboard">
+                <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                <span class="ad-label">📢 Publicidad</span><span>728×90</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="section">
+            <div class="container" style="max-width:860px;">
+                <div class="breadcrumb">
+                    <a href="../index.html">Inicio</a><span>›</span>
+                    <a href="index.html">Herramientas</a><span>›</span>
+                    <span>Contador de Palabras</span>
+                </div>
+
+                <div class="section-header" style="text-align:left;margin-bottom:28px;">
+                    <span class="section-label">📝 Herramienta</span>
+                    <h1 style="font-family:'Poppins',sans-serif;font-size:1.9rem;">Contador de Palabras</h1>
+                    <p>Pega o escribe tu texto y obtén estadísticas al instante.</p>
+                </div>
+
+                <div class="tool-box">
+                    <!-- Barra de acción -->
+                    <div class="textarea-toolbar">
+                        <button id="clear-text" class="btn btn-sm"
+                            style="background:#FEE2E2;color:#991B1B;border:none;">🗑️ Limpiar</button>
+                        <button id="copy-text" class="btn btn-outline btn-sm">📋 Copiar texto</button>
+                    </div>
+
+                    <!-- Textarea -->
+                    <textarea id="texto-input" class="form-control" placeholder="Escribe o pega tu texto aquí..."
+                        style="min-height:220px;"></textarea>
+
+                    <!-- Stats cards -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div id="cnt-palabras" class="val">0</div>
+                            <div class="lbl">Palabras</div>
+                        </div>
+                        <div class="stat-card">
+                            <div id="cnt-chars" class="val">0</div>
+                            <div class="lbl">Caracteres (total)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div id="cnt-chars-no" class="val">0</div>
+                            <div class="lbl">Sin espacios</div>
+                        </div>
+                        <div class="stat-card">
+                            <div id="cnt-oraciones" class="val">0</div>
+                            <div class="lbl">Oraciones</div>
+                        </div>
+                        <div class="stat-card">
+                            <div id="cnt-parrafos" class="val">0</div>
+                            <div class="lbl">Párrafos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div id="cnt-lectura" class="val">—</div>
+                            <div class="lbl">Tiempo de lectura</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In-content ad -->
+                <div class="ad-in-content" style="text-align:center;margin-top:28px;">
+                    <div class="adsense-zone rectangle" style="max-width:336px;margin:0 auto;">
+                        <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                        <span class="ad-label">📢 Publicidad</span><span>336×280</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../js/main.js"></script>
+    <script src="../js/tools/tools.js"></script>
+</body>
+
+</html>

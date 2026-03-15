@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Código QR Gratis | EsTuClan</title>
+    <meta name="description"
+        content="Genera códigos QR gratis para URLs, textos, emails o teléfonos. Descarga en PNG sin registro. Herramienta para estudiantes." />
+    <link rel="canonical" href="https://estuclan.com/tools/generador-qr.html" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        #qr-preview {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            background: #F8FAFC;
+            font-size: 3rem;
+        }
+
+        #qr-preview img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        #qr-preview canvas {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="ad-banner-top">
+        <div class="container">
+            <div class="adsense-zone leaderboard">
+                <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                <span class="ad-label">📢 Publicidad</span><span>728×90</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="section">
+            <div class="container" style="max-width:760px;">
+                <div class="breadcrumb">
+                    <a href="../index.html">Inicio</a><span>›</span>
+                    <a href="index.html">Herramientas</a><span>›</span>
+                    <span>Generador de QR</span>
+                </div>
+
+                <div class="section-header" style="text-align:left;margin-bottom:28px;">
+                    <span class="section-label">📱 Herramienta</span>
+                    <h1 style="font-family:'Poppins',sans-serif;font-size:1.9rem;">Generador de Código QR</h1>
+                    <p>Convierte cualquier texto, URL o dato en un código QR descargable.</p>
+                </div>
+
+                <div class="tool-box">
+                    <!-- Tipo de QR -->
+                    <div class="form-group">
+                        <label class="form-label" for="qr-type">Tipo de contenido</label>
+                        <select id="qr-type" class="form-control">
+                            <option value="url">🔗 URL / Enlace</option>
+                            <option value="text">📄 Texto libre</option>
+                            <option value="email">📧 Email</option>
+                            <option value="tel">📞 Teléfono</option>
+                            <option value="wifi">📶 WiFi</option>
+                        </select>
+                    </div>
+
+                    <!-- Campos dinámicos -->
+                    <div id="qr-fields">
+                        <div class="form-group">
+                            <label class="form-label" for="qr-input">URL o texto</label>
+                            <input id="qr-input" type="text" class="form-control" placeholder="https://estuclan.com" />
+                        </div>
+                    </div>
+
+                    <!-- Tamaño -->
+                    <div class="form-group">
+                        <label class="form-label" for="qr-size">Tamaño: <strong
+                                id="qr-size-label">200</strong>px</label>
+                        <input type="range" id="qr-size" min="100" max="400" value="200"
+                            style="width:100%;accent-color:#4F46E5;" />
+                    </div>
+
+                    <!-- Preview -->
+                    <div id="qr-preview">📱</div>
+
+                    <!-- Botones -->
+                    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                        <button id="btn-gen-qr" class="btn btn-primary">📱 Generar QR</button>
+                        <button id="btn-dl-qr" class="btn btn-outline" disabled>⬇️ Descargar PNG</button>
+                    </div>
+
+                    <p id="qr-status" style="text-align:center;margin-top:14px;font-size:.85rem;color:#64748B;"></p>
+                </div>
+
+                <!-- In-content ad -->
+                <div class="ad-in-content" style="text-align:center;margin-top:28px;">
+                    <div class="adsense-zone rectangle" style="max-width:336px;margin:0 auto;">
+                        <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                        <span class="ad-label">📢 Publicidad</span><span>336×280</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- QRCode.js library (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        /* ---- QR Generator Logic ---- */
+        document.addEventListener("DOMContentLoaded", function () {
+            const typeSelect = document.getElementById("qr-type");
+            const fieldsDiv = document.getElementById("qr-fields");
+            const sizeInput = document.getElementById("qr-size");
+            const sizeLabel = document.getElementById("qr-size-label");
+            const btnGen = document.getElementById("btn-gen-qr");
+            const btnDl = document.getElementById("btn-dl-qr");
+            const preview = document.getElementById("qr-preview");
+            const statusEl = document.getElementById("qr-status");
+            let qrInstance = null;
+
+            // Update size label
+            sizeInput.addEventListener("input", () => { sizeLabel.textContent = sizeInput.value; });
+
+            // Dynamic fields by type
+            typeSelect.addEventListener("change", () => {
+                const t = typeSelect.value;
+                let html = "";
+                if (t === "url") html = `<div class="form-group"><label class="form-label">URL</label><input id="qr-input" type="url" class="form-control" placeholder="https://estuclan.com" /></div>`;
+                if (t === "text") html = `<div class="form-group"><label class="form-label">Texto</label><textarea id="qr-input" class="form-control" placeholder="Escribe tu texto aquí..."></textarea></div>`;
+                if (t === "email") html = `<div class="form-group"><label class="form-label">Correo electrónico</label><input id="qr-input" type="email" class="form-control" placeholder="correo@ejemplo.com" /></div>`;
+                if (t === "tel") html = `<div class="form-group"><label class="form-label">Número de teléfono</label><input id="qr-input" type="tel" class="form-control" placeholder="+52 55 1234 5678" /></div>`;
+                if (t === "wifi") html = `
+      <div class="form-group"><label class="form-label">Nombre de la red (SSID)</label><input id="qr-ssid" class="form-control" placeholder="Mi WiFi" /></div>
+      <div class="form-group"><label class="form-label">Contraseña</label><input id="qr-pass" type="password" class="form-control" placeholder="contraseña" /></div>
+      <div class="form-group"><label class="form-label">Seguridad</label><select id="qr-sec" class="form-control"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Sin contraseña</option></select></div>`;
+                fieldsDiv.innerHTML = html;
+            });
+
+            btnGen.addEventListener("click", function () {
+                const size = parseInt(sizeInput.value);
+                const type = typeSelect.value;
+                let text = "";
+
+                if (type === "wifi") {
+                    const ssid = document.getElementById("qr-ssid")?.value.trim() || "";
+                    const pass = document.getElementById("qr-pass")?.value.trim() || "";
+                    const sec = document.getElementById("qr-sec")?.value || "WPA";
+                    text = `WIFI:T:${sec};S:${ssid};P:${pass};;`;
+                } else {
+                    const inp = document.getElementById("qr-input");
+                    text = inp ? inp.value.trim() : "";
+                    if (type === "email") text = "mailto:" + text;
+                    if (type === "tel") text = "tel:" + text;
+                }
+
+                if (!text) { statusEl.textContent = "⚠️ Ingresa un contenido para generar el QR."; return; }
+
+                // Clear previous
+                preview.innerHTML = "";
+                if (qrInstance) { try { qrInstance.clear(); } catch (e) { } }
+
+                try {
+                    qrInstance = new QRCode(preview, {
+                        text: text, width: size, height: size,
+                        colorDark: "#0F172A", colorLight: "#FFFFFF",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                    statusEl.textContent = "✅ QR generado. Haz clic en Descargar para guardarlo.";
+                    btnDl.disabled = false;
+                } catch (e) {
+                    statusEl.textContent = "❌ Error al generar el QR. Revisa el contenido.";
+                }
+            });
+
+            btnDl.addEventListener("click", function () {
+                const canvas = preview.querySelector("canvas");
+                if (!canvas) return;
+                const a = document.createElement("a");
+                a.href = canvas.toDataURL("image/png");
+                a.download = "qr-estuclan.png";
+                a.click();
+            });
+        });
+    </script>
+</body>
+
+</html>

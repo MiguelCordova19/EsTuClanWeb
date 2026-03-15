@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego de Memoria para Estudiantes | EsTuClan</title>
+    <meta name="description"
+        content="Juego de memoria gratuito con emojis. Entrena tu memoria con 3 niveles de dificultad y contrarreloj. Para estudiantes." />
+    <link rel="canonical" href="https://estuclan.com/games/memoria.html" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        .game-wrapper {
+            position: relative;
+        }
+
+        #game-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, .95);
+            border-radius: inherit;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .mem-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .mem-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #F1F5F9;
+            border-radius: 12px;
+            padding: 12px 20px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .mem-stat-val {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #4F46E5;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .mem-stat-lbl {
+            font-size: .78rem;
+            color: #64748B;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="ad-banner-top">
+        <div class="container">
+            <div class="adsense-zone leaderboard">
+                <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                <span class="ad-label">📢 Publicidad</span><span>728×90</span>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="section">
+            <div class="container" style="max-width:700px;">
+                <div class="breadcrumb">
+                    <a href="../index.html">Inicio</a><span>›</span>
+                    <a href="index.html">Juegos</a><span>›</span>
+                    <span>Juego de Memoria</span>
+                </div>
+
+                <div class="section-header" style="text-align:left;margin-bottom:28px;">
+                    <span class="section-label">🃏 Juego</span>
+                    <h1 style="font-family:'Poppins',sans-serif;font-size:1.9rem;">Juego de Memoria</h1>
+                    <p>Encuentra todos los pares antes de que se acabe el tiempo. ¡Tienes 3 niveles!</p>
+                </div>
+
+                <div class="game-container">
+                    <!-- Toolbar -->
+                    <div class="game-toolbar">
+                        <!-- Level buttons -->
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <span
+                                style="font-size:.85rem;font-weight:600;color:#64748B;align-self:center;">Nivel:</span>
+                            <button data-level="3" class="btn btn-outline btn-sm">😊 Fácil</button>
+                            <button data-level="4" class="btn btn-primary btn-sm">😤 Normal</button>
+                            <button data-level="5" class="btn btn-outline btn-sm">😈 Difícil</button>
+                        </div>
+                        <!-- Stats -->
+                        <div class="mem-stats">
+                            <div class="mem-stat">
+                                <div class="mem-stat-val" id="mem-timer">90s</div>
+                                <div class="mem-stat-lbl">Tiempo</div>
+                            </div>
+                            <div class="mem-stat">
+                                <div class="mem-stat-val" id="mem-moves">0</div>
+                                <div class="mem-stat-lbl">Movimientos</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game wrapper -->
+                    <div class="game-wrapper" style="border-radius:16px;">
+                        <!-- Memory grid -->
+                        <div id="memory-grid" class="memory-grid" style="margin:0 auto;"></div>
+                        <!-- Overlay for win/lose -->
+                        <div id="game-overlay"></div>
+                    </div>
+                </div>
+
+                <!-- Ad -->
+                <div class="ad-in-content" style="text-align:center;margin-top:28px;">
+                    <div class="adsense-zone rectangle" style="max-width:336px;margin:0 auto;">
+                        <!-- INSERTAR CÓDIGO DE ADSENSE AQUÍ -->
+                        <span class="ad-label">📢 Publicidad</span><span>336×280</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../js/main.js"></script>
+    <script src="../js/games/games.js"></script>
+</body>
+
+</html>
