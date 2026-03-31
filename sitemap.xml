@@ -10,6 +10,7 @@
 
   <!-- Herramientas -->
   <url><loc>https://estuclan.com/tools/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/tools/ingenieria-sistemas.html</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://estuclan.com/tools/calculadora-promedio.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://estuclan.com/tools/contador-palabras.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://estuclan.com/tools/generador-contrasenas.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
@@ -27,4 +28,9 @@
   <url><loc>https://estuclan.com/games/</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://estuclan.com/games/memoria.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://estuclan.com/games/trivia.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+
+  <!-- Recursos / Artículos -->
+  <url><loc>https://estuclan.com/resources/tecnica-pomodoro.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/resources/como-tomar-apuntes.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://estuclan.com/resources/mapas-mentales.html</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
 </urlset>
